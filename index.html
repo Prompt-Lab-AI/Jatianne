@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Estágio — Farmácia Básica / UBS</title>
+<style>
+:root{--ink:#18332d;--muted:#61736d;--brand:#16745d;--brand2:#e8f4ef;--line:#dce7e2;--paper:#fff;--bg:#f3f7f5;--gold:#d89b35}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#263b35;font:15px/1.55 Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#123f35,#16745d);color:white;padding:34px 20px}
+.hero{max-width:1000px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;opacity:.8}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:9px 0}.hero p{max-width:720px;color:#d9eee7;margin:10px 0 0}
+main{max-width:1000px;margin:26px auto 70px;padding:0 16px}
+.progress-wrap{background:white;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:18px;position:sticky;top:8px;z-index:5;box-shadow:0 5px 18px #18332d0b}
+.progress-top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:8px}.bar{height:7px;border-radius:9px;background:#e9efec;overflow:hidden}.bar span{display:block;height:100%;width:0;background:var(--brand);transition:.2s}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px;margin:16px 0;box-shadow:0 5px 18px #18332d08}
+.section-head{display:flex;gap:13px;align-items:flex-start;margin-bottom:20px}.num{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:var(--brand2);color:var(--brand);display:grid;place-items:center;font-weight:800}
+h2{font-size:19px;margin:0;color:var(--ink)}.hint{font-size:13px;color:var(--muted);margin:3px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{min-width:0}.full{grid-column:1/-1}
+label{display:block;font-size:13px;font-weight:700;color:#344b43;margin:0 0 6px}
+input,textarea,select{width:100%;border:1px solid #cfdcd6;border-radius:9px;padding:11px 12px;font:inherit;color:#263b35;background:white;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 3px #16745d18}
+textarea{min-height:100px;resize:vertical}input[type=file]{padding:9px;background:#fbfdfc}input[type=checkbox]{width:auto}
+.small{font-size:12px;color:var(--muted);margin-top:5px}.medicine-row{display:grid;grid-template-columns:1fr 1fr 1fr 38px;gap:8px;margin:9px 0;align-items:end}
+.medicine-row input{min-width:0}.remove{height:42px;border:1px solid #f0d3d0;background:#fff6f5;color:#a33d35;border-radius:9px;font-size:18px;cursor:pointer}
+button{border:0;border-radius:10px;padding:12px 18px;font:700 14px inherit;cursor:pointer}
+.add{background:var(--brand2);color:var(--brand);border:1px solid #cce5da;margin-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin:22px 0}
+.primary{background:var(--brand);color:white;padding:14px 22px}.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+.note{background:#fff9ed;border:1px solid #f0dfb9;padding:12px 14px;border-radius:10px;color:#70531e;font-size:13px;margin-top:14px}
+.preview-title{font-size:14px;font-weight:800;color:var(--ink);margin:0 0 10px}
+#attachmentsPreview{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}.thumb{width:110px}.thumb img{width:110px;height:85px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}.thumb span{font-size:11px;display:block;overflow-wrap:anywhere;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.report{display:none}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}section{padding:18px}.medicine-row{grid-template-columns:1fr 1fr}.medicine-row input:nth-child(3){grid-column:1}.medicine-row .remove{grid-column:2;grid-row:2;justify-self:end;width:42px}.progress-wrap{top:4px}}
+@media print{
+ @page{size:A4;margin:18mm 16mm}
+ body{background:white;color:#222;font:11pt/1.5 Arial,sans-serif}
+ header,.progress-wrap,main,.actions,footer{display:none!important}
+ #printReport{display:block!important}
+ .report{display:block!important}
+ .report h1{font-size:20pt;color:#174f40;margin:0 0 5px}
+ .report h2{font-size:13pt;color:#174f40;border-bottom:1px solid #b8cec5;padding-bottom:4px;margin:19px 0 8px}
+ .report .meta{color:#555;font-size:9pt;margin-bottom:18px}
+ .report p{margin:5px 0;white-space:pre-wrap}
+ .report .item{margin:6px 0;break-inside:avoid}
+ .report strong{color:#233e35}
+ .report img{max-width:100%;max-height:175px;object-fit:contain;margin:5px;border:1px solid #ddd}
+ .report .photo-grid{display:flex;flex-wrap:wrap;gap:8px}
+ .report .photo{width:46%;break-inside:avoid}
+ .report .photo img{width:100%;height:130px;object-fit:contain}
+ .report .photo small{display:block;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<header><div class="hero"><div class="eyebrow">Formulário acadêmico</div><h1>Relatório de estágio<br>Farmácia Básica / UBS</h1><p>Preencha as informações observadas durante o estágio. Ao finalizar, gere uma versão organizada para salvar em PDF ou imprimir.</p></div></header>
+<main>
+<div class="progress-wrap"><div class="progress-top"><strong>Preenchimento do relatório</strong><span id="progressText">0% concluído</span></div><div class="bar"><span id="progressBar"></span></div></div>
+<form id="reportForm">
+<section><div class="section-head"><div class="num">1</div><div><h2>Identificação do aluno e do estágio</h2><p class="hint">Informações para identificar o documento.</p></div></div>
+<div class="grid">
+<div class="field"><label for="student">Nome completo do aluno</label><input id="student" data-label="Nome do aluno" required></div>
+<div class="field"><label for="course">Curso / instituição</label><input id="course"></div>
+<div class="field"><label for="period">Período do estágio</label><input id="period" placeholder="Ex.: 01/03/2026 a 30/03/2026"></div>
+<div class="field"><label for="workload">Carga horária</label><input id="workload" placeholder="Ex.: 80 horas"></div>
+</div></section>
+<section><div class="section-head"><div class="num">2</div><div><h2>Dados da unidade de saúde</h2><p class="hint">Descreva a UBS ou Farmácia Básica onde ocorreu o estágio.</p></div></div>
+<div class="grid">
+<div class="field"><label>Nome oficial da UBS / Farmácia Básica</label><input id="unitName"></div>
+<div class="field"><label>Endereço completo</label><input id="unitAddress"></div>
+<div class="field"><label>Localização geográfica / referência</label><input id="unitLocation" placeholder="Bairro, município, ponto de referência"></div>
+<div class="field"><label>Ano de fundação</label><input id="unitYear" placeholder="AAAA" inputmode="numeric"></div>
+<div class="field"><label>Horário de funcionamento</label><input id="unitHours" placeholder="Ex.: segunda a sexta, 7h às 17h"></div>
+<div class="field"><label>Número médio de atendimentos mensais</label><input id="monthly" placeholder="Quantidade aproximada"></div>
+<div class="field full"><label>Composição da equipe (quantidade de funcionários e cargos)</label><textarea id="team" placeholder="Ex.: 1 farmacêutico, 2 técnicos, 1 enfermeiro..."></textarea></div>
+<div class="field full"><label>Serviços oferecidos na UBS</label><textarea id="services" placeholder="Descreva os serviços oferecidos pela unidade."></textarea></div>
+</div></section>
+<section><div class="section-head"><div class="num">3</div><div><h2>Dados do preceptor</h2><p class="hint">Registre a identificação profissional e a supervisão recebida.</p></div></div>
+<div class="grid">
+<div class="field"><label>Nome completo do(a) farmacêutico(a)</label><input id="preceptor"></div>
+<div class="field"><label>Número do CRF</label><input id="crf" placeholder="CRF/UF nº"></div>
+<div class="field full"><label>Formação acadêmica e atualizações profissionais</label><textarea id="training"></textarea></div>
+<div class="field"><label>Escala / horário de trabalho</label><input id="schedule"></div>
+<div class="field"><label>Período em que acompanhou o estagiário</label><input id="supervisionPeriod"></div>
+<div class="field full"><label>Atividades práticas acompanhadas ou executadas pelo estagiário</label><textarea id="activities" placeholder="Descreva as atividades e o nível de participação, sempre sob supervisão."></textarea></div>
+</div></section>
+<section><div class="section-head"><div class="num">4</div><div><h2>Abastecimento e organização do estoque</h2><p class="hint">Explique como os medicamentos e correlatos chegam e são armazenados.</p></div></div>
+<div class="grid">
+<div class="field"><label>Periodicidade dos pedidos à CAF Municipal</label><input id="supplyFrequency" placeholder="Ex.: mensal, quinzenal, conforme demanda"></div>
+<div class="field"><label>Sistema utilizado</label><input id="system" placeholder="Ex.: HÓRUS, e-SUS PEC, planilha ou outro"></div>
+<div class="field full"><label>Como é organizada a sala de estoque de medicamentos e correlatos?</label><textarea id="stock" placeholder="Descreva separação, identificação, condições de armazenamento, controle e fluxo de entrada/saída."></textarea></div>
+</div></section>
+<section><div class="section-head"><div class="num">5</div><div><h2>Dispensação de medicamentos</h2><p class="hint">Informe os medicamentos mais dispensados e o procedimento de conferência das receitas.</p></div></div>
+<label>Medicamentos mais dispensados (adicione de 8 a 10, se possível)</label>
+<div id="medicines"></div><button class="add" type="button" id="addMedicine">+ Adicionar medicamento</button>
+<div class="field" style="margin-top:18px"><label>Como é feita a conferência técnica das receitas?</label><textarea id="prescription" placeholder="Considere identificação do paciente e prescritor, legibilidade, data, medicamento, dose, posologia, duração e requisitos legais aplicáveis."></textarea></div>
+</section>
+<section><div class="section-head"><div class="num">6</div><div><h2>Rotina e controle local</h2><p class="hint">Descreva os procedimentos cotidianos observados.</p></div></div>
+<div class="grid">
+<div class="field"><label>Horários de aferição de temperatura e umidade</label><input id="climateTimes" placeholder="Ex.: início e fim do expediente"></div>
+<div class="field"><label>Frequência de conferência das validades</label><input id="expiryFrequency" placeholder="Ex.: semanal, mensal"></div>
+<div class="field full"><label>Local de guarda dos resíduos</label><textarea id="waste" placeholder="Descreva o local e os cuidados observados, conforme rotina da unidade."></textarea></div>
+</div></section>
+<section><div class="section-head"><div class="num">7</div><div><h2>Caso clínico / orientação farmacêutica</h2><p class="hint">Relate um caso acompanhado sem incluir nome, endereço, iniciais ou qualquer dado que identifique o paciente.</p></div></div>
+<div class="grid">
+<div class="field"><label>Perfil geral do paciente (sem identificação)</label><textarea id="caseProfile" placeholder="Ex.: adulto/idoso, faixa etária aproximada e contexto relevante."></textarea></div>
+<div class="field"><label>Medicamentos envolvidos</label><textarea id="caseMeds"></textarea></div>
+<div class="field full"><label>Problema ou necessidade identificada</label><textarea id="caseProblem"></textarea></div>
+<div class="field full"><label>Orientação farmacêutica prestada sob supervisão</label><textarea id="caseGuidance"></textarea></div>
+<div class="field full"><label>Desfecho / aprendizado do caso (se observado)</label><textarea id="caseOutcome"></textarea></div>
+</div><div class="note">Atenção: não registre informações que permitam reconhecer o paciente. O relato deve respeitar o sigilo e a confidencialidade.</div></section>
+<section><div class="section-head"><div class="num">8</div><div><h2>Atividades desenvolvidas e anexos</h2><p class="hint">Registre ações complementares e adicione fotos ou materiais elaborados.</p></div></div>
+<div class="field"><label>Reuniões de equipe, ações educativas e visitas internas realizadas</label><textarea id="events" placeholder="Informe atividade, objetivo, participação e principais aprendizados."></textarea></div>
+<div class="field" style="margin-top:16px"><label for="attachments">Adicionar fotos ou materiais (opcional)</label><input type="file" id="attachments" accept="image/*" multiple><p class="small">As imagens selecionadas serão inseridas no relatório. Prefira imagens autorizadas e sem dados pessoais, prontuários ou pacientes identificáveis.</p><div id="attachmentsPreview"></div></div>
+</section>
+<section><div class="section-head"><div class="num">9</div><div><h2>Sugestões construtivas de melhoria</h2><p class="hint">Campo opcional. Registre observações respeitosas e objetivas.</p></div></div>
+<div class="field"><label>Sugestões (opcional)</label><textarea id="suggestions" placeholder="Ex.: melhoria de sinalização, organização de materiais, educação em saúde ou fluxo de atendimento."></textarea></div>
+</section>
+<div class="actions"><button type="button" class="secondary" id="clear">Limpar formulário</button><button type="submit" class="primary">Gerar relatório em PDF&nbsp; ↗</button></div>
+<p class="small">Ao clicar em “Gerar relatório”, será aberta a janela de impressão do navegador. Escolha “Salvar como PDF” como destino.</p>
+</form>
+</main>
+<div id="printReport" class="report"></div>
+<footer>Formulário de apoio à elaboração de relatório acadêmico · Revise os dados antes de entregar.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const fields=[...document.querySelectorAll('#reportForm input:not([type=file]),#reportForm textarea')];
+function updateProgress(){const filled=fields.filter(f=>f.value.trim()).length;const pct=Math.round(filled/fields.length*100);$('progressText').textContent=pct+'% preenchido';$('progressBar').style.width=pct+'%'}
+fields.forEach(f=>f.addEventListener('input',updateProgress));updateProgress();
+
+let medCount=0;
+function addMedicine(name='',strength='',notes=''){if(medCount>=10)return;medCount++;const row=document.createElement('div');row.className='medicine-row';row.innerHTML=`<input aria-label="Nome do medicamento" placeholder="Medicamento ${medCount}" value="${escapeAttr(name)}"><input aria-label="Concentração/apresentação" placeholder="Concentração / apresentação" value="${escapeAttr(strength)}"><input aria-label="Observação ou frequência" placeholder="Observação (opcional)" value="${escapeAttr(notes)}"><button class="remove" type="button" title="Remover" aria-label="Remover medicamento">×</button>`;row.querySelector('.remove').onclick=()=>{row.remove();medCount--;renumber();};$('medicines').appendChild(row);$('addMedicine').disabled=medCount>=10;$('addMedicine').style.opacity=medCount>=10?'.5':'1'}
+function renumber(){[...$('medicines').children].forEach((r,i)=>r.querySelector('input').placeholder='Medicamento '+(i+1));$('addMedicine').disabled=medCount>=10;$('addMedicine').style.opacity=medCount>=10?'.5':'1'}
+function escapeAttr(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+$('addMedicine').onclick=()=>addMedicine();for(let i=0;i<8;i++)addMedicine();
+
+let imageFiles=[];
+$('attachments').addEventListener('change',e=>{imageFiles=[...e.target.files].filter(f=>f.type.startsWith('image/'));$('attachmentsPreview').innerHTML='';imageFiles.forEach(file=>{const url=URL.createObjectURL(file);const d=document.createElement('div');d.className='thumb';const img=document.createElement('img');img.src=url;const span=document.createElement('span');span.textContent=file.name;d.append(img,span);$('attachmentsPreview').append(d)})});
+
+const sections=[
+['Identificação do aluno e do estágio',[['Nome completo do aluno','student'],['Curso / instituição','course'],['Período do estágio','period'],['Carga horária','workload']]],
+['Dados da unidade de saúde',[['Nome oficial da UBS / Farmácia Básica','unitName'],['Endereço completo','unitAddress'],['Localização geográfica / referência','unitLocation'],['Ano de fundação','unitYear'],['Horário de funcionamento','unitHours'],['Número médio de atendimentos mensais','monthly'],['Composição da equipe','team'],['Serviços oferecidos na UBS','services']]],
+['Dados do preceptor',[['Farmacêutico(a) responsável','preceptor'],['Número do CRF','crf'],['Formação e atualizações','training'],['Escala / horário de trabalho','schedule'],['Período de supervisão','supervisionPeriod'],['Atividades práticas acompanhadas/executadas','activities']]],
+['Abastecimento e organização do estoque',[['Periodicidade dos pedidos à CAF Municipal','supplyFrequency'],['Sistema utilizado','system'],['Organização da sala de estoque','stock']]],
+['Dispensação de medicamentos',[['Conferência técnica das receitas','prescription']]],
+['Rotina e controle local',[['Horários de aferição de temperatura/umidade','climateTimes'],['Frequência de conferência de validade','expiryFrequency'],['Local de guarda dos resíduos','waste']]],
+['Caso clínico / orientação farmacêutica',[['Perfil geral (sem identificação)','caseProfile'],['Medicamentos envolvidos','caseMeds'],['Problema identificado','caseProblem'],['Orientação prestada sob supervisão','caseGuidance'],['Desfecho / aprendizado','caseOutcome']]],
+['Atividades desenvolvidas',[['Reuniões, ações educativas e visitas internas','events']]],
+['Sugestões construtivas de melhoria',[['Sugestões (opcional)','suggestions']]]
+];
+function val(id){return $(id).value.trim()||'Não informado.'}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('reportForm').addEventListener('submit',e=>{e.preventDefault();if(!$('student').value.trim()){$('student').focus();return}
+let out=`<h1>Relatório de Estágio — Farmácia Básica / UBS</h1><div class="meta">Documento elaborado a partir das informações preenchidas pelo aluno. Revise e complemente conforme as orientações da instituição de ensino.</div>`;
+sections.forEach((sec,i)=>{out+=`<h2>${i+1}. ${esc(sec[0])}</h2>`;sec[1].forEach(([label,id])=>out+=`<div class="item"><strong>${esc(label)}:</strong><p>${esc(val(id))}</p></div>`);if(i===4){const rows=[...$('medicines').children];out+='<div class="item"><strong>Medicamentos mais dispensados:</strong><ol>';if(rows.length){rows.forEach(r=>{const v=[...r.querySelectorAll('input')].map(x=>x.value.trim());if(v.some(Boolean))out+=`<li>${esc(v[0]||'Não informado')}${v[1]?' — '+esc(v[1]):''}${v[2]?' ('+esc(v[2])+')':''}</li>`})}else out+='<li>Não informado.</li>';out+='</ol></div>'}});
+if(imageFiles.length){out+='<h2>10. Anexos fotográficos e materiais</h2><div class="photo-grid">';const data= imageFiles.map(f=>new Promise(resolve=>{const r=new FileReader();r.onload=()=>resolve({name:f.name,url:r.result});r.readAsDataURL(f)}));Promise.all(data).then(items=>{items.forEach(x=>out+=`<div class="photo"><img src="${x.url}"><small>${esc(x.name)}</small></div>`);out+='</div>';finish()})}else finish();
+function finish(){$('printReport').innerHTML=out;setTimeout(()=>window.print(),350)}
+});
+$('clear').onclick=()=>{if(!confirm('Deseja apagar todas as informações preenchidas?'))return;$('reportForm').reset();$('medicines').innerHTML='';medCount=0;for(let i=0;i<8;i++)addMedicine();$('attachmentsPreview').innerHTML='';imageFiles=[];updateProgress()};
+</script>
+</body></html>
